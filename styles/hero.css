@@ -1,0 +1,270 @@
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    .gallery-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        opacity: 0;
+        transform: rotate(-10deg) scale(2);
+        transform-origin: center center;
+
+        .marquee-row {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            will-change: transform;
+
+            .marquee-track {
+                display: flex;
+                flex-shrink: 0;
+
+                img {
+                    height: 100%;
+                    width: auto;
+                    aspect-ratio: 4/3;
+                    object-fit: cover;
+                    filter: saturate(.85) brightness(.5);
+                    border: 1px solid rgba(255, 255, 255, 0.7);
+                    flex-shrink: 0;
+                    display: block;
+                    transition: all ease-in-out .5s;
+
+                    &:hover {
+                        filter: saturate(1) brightness(1);
+                    }
+                }
+
+            }
+        }
+    }
+
+
+    .gallery-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 70% 70% at 50% 50%, rgba(10, 8, 7, .45) 0%, rgba(10, 8, 7, .85) 100%),
+            linear-gradient(to bottom, rgba(10, 8, 7, .6) 0%, rgba(10, 8, 7, .1) 40%, rgba(10, 8, 7, .1) 60%, rgba(10, 8, 7, .6) 100%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+
+        .hero-eyebrow {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .5em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+            opacity: 0;
+
+            &::before, &::after {
+                content: '';
+                display: inline-block;
+                width: 40px;
+                height: 1px;
+                background: var(--gold);
+                opacity: .6;
+            }
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            line-height: .9;
+            letter-spacing: .04em;
+
+            .line-wrap {
+                overflow: hidden;
+                display: block;
+
+                .line {
+                    display: block;
+                    transform: translateY(105%);
+                }
+
+
+                &.t1 {
+                    font-size: clamp(2.8rem, 6vw, 6rem);
+                    color: var(--cream);
+                }
+
+                &.t2 {
+                    font-size: clamp(5rem, 12vw, 12rem);
+                    color: var(--gold);
+                    font-family: 'Cormorant Garamond', serif;
+                    font-style: italic;
+                    font-weight: 300;
+                    letter-spacing: -.01em;
+                    line-height: .85;
+                }
+
+                &.t3 {
+                    font-size: clamp(2.8rem, 6vw, 6rem);
+                    color: var(--cream);
+                }
+            }
+        }
+
+
+        .hero-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-style: italic;
+            font-size: clamp(1rem, 1.6vw, 1.25rem);
+            color: rgba(244, 237, 224, .6);
+            letter-spacing: .06em;
+            line-height: 1.8;
+            max-width: 480px;
+            margin: 1.8rem auto 0;
+            opacity: 0;
+        }
+
+
+        .hero-cta {
+            margin-top: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+
+            .btn-primary-hero {
+                font-family: 'Zen Kaku Gothic New', sans-serif;
+                font-size: .72rem;
+                letter-spacing: .25em;
+                text-transform: uppercase;
+                background: var(--red);
+                color: var(--cream);
+                border: none;
+                padding: .9rem 2.4rem;
+                position: relative;
+                overflow: hidden;
+                text-decoration: none;
+                display: inline-block;
+                transition: transform .3s;
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(255, 255, 255, .12);
+                    transition: left .4s ease;
+                }
+
+                &:hover {
+                    transform: translateY(-2px);
+                    color: var(--cream);
+                    &::after {
+                        left: 100%;
+                    }
+                }
+            }
+
+
+            .btn-outline-hero {
+                font-family: 'Zen Kaku Gothic New', sans-serif;
+                font-size: .72rem;
+                letter-spacing: .25em;
+                text-transform: uppercase;
+                border: 1px solid rgba(244, 237, 224, .35);
+                color: var(--cream);
+                padding: .9rem 2.4rem;
+                text-decoration: none;
+                display: inline-block;
+                transition: border-color .3s, color .3s;
+
+                &:hover {
+                    border-color: var(--gold);
+                    color: var(--gold);
+                }
+            }
+        }
+    }
+
+    .hero-info-bar {
+        position: absolute;
+        bottom: 2.5rem;
+        inset-inline: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0 3rem;
+        opacity: 0;
+
+        .info-block {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+
+            .info-label {
+                font-family: 'Zen Kaku Gothic New', sans-serif;
+                font-size: .6rem;
+                letter-spacing: .3em;
+                text-transform: uppercase;
+                color: var(--gold);
+            }
+
+            .info-value {
+                font-family: 'Cormorant Garamond', serif;
+                font-size: .9rem;
+                color: rgba(244, 237, 224, .7);
+            }
+
+            @media (max-width: 576px) {
+                &:first-child {
+                    display: none;
+                }
+            }
+        }
+
+        @media (max-width: 576px) {
+            padding: 0 1.5rem;
+        }
+    }
+}
+
+
+.scroll-hint {
+    writing-mode: vertical-rl;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: .6rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: rgba(244, 237, 224, .35);
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 45px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+}
